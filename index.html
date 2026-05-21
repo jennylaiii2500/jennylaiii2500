@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenny 的互動網頁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            min-width: 150px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .result h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .emoji {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+
+        .color-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 2px solid #ddd;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .stat-card h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👋 Jenny 的互動網頁</h1>
+
+        <!-- 問候區域 -->
+        <div class="section">
+            <h2><span class="emoji">💬</span>個性化問候</h2>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="請輸入你的名字">
+                <button onclick="greet()">問候我</button>
+            </div>
+            <div class="result" id="greetResult"></div>
+        </div>
+
+        <!-- 時間區域 -->
+        <div class="section">
+            <h2><span class="emoji">⏰</span>時間展示</h2>
+            <div class="button-group">
+                <button onclick="showTime()">顯示當前時間</button>
+                <button onclick="showDate()">顯示日期</button>
+            </div>
+            <div class="result" id="timeResult"></div>
+        </div>
+
+        <!-- 計算器 -->
+        <div class="section">
+            <h2><span class="emoji">🧮</span>簡易計算機</h2>
+            <div class="input-group">
+                <input type="number" id="num1" placeholder="數字 1">
+                <input type="number" id="num2" placeholder="數字 2">
+            </div>
+            <div class="button-group">
+                <button onclick="calculate('add')">➕ 加</button>
+                <button onclick="calculate('subtract')">➖ 減</button>
+                <button onclick="calculate('multiply')">✖️ 乘</button>
+                <button onclick="calculate('divide')">➗ 除</button>
+            </div>
+            <div class="result" id="calcResult"></div>
+        </div>
+
+        <!-- 顏色生成器 -->
+        <div class="section">
+            <h2><span class="emoji">🎨</span>顏色生成器</h2>
+            <div class="button-group">
+                <button onclick="randomColor()">隨機顏色</button>
+                <button onclick="copyColor()">複製顏色代碼</button>
+            </div>
+            <div class="result" id="colorResult"></div>
+        </div>
+
+        <!-- 統計信息 -->
+        <div class="section">
+            <h2><span class="emoji">📊</span>訪問統計</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h4>訪問次數</h4>
+                    <p id="visitCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>互動次數</h4>
+                    <p id="interactionCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>問候次數</h4>
+                    <p id="greetCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>計算次���</h4>
+                    <p id="calcCount">0</p>
+                </div>
+            </div>
+            <button onclick="resetStats()" style="width: 100%; margin-top: 15px;">🔄 重置統計</button>
+        </div>
+    </div>
+
+    <script>
+        // 統計變量
+        let stats = {
+            visits: 0,
+            interactions: 0,
+            greets: 0,
+            calcs: 0
+        };
+
+        // 初始化
+        window.addEventListener('load', () => {
+            loadStats();
+            stats.visits++;
+            updateStats();
+        });
+
+        // 問候功能
+        function greet() {
+            const name = document.getElementById('nameInput').value.trim();
+            const result = document.getElementById('greetResult');
+            
+            if (name) {
+                const greetings = [
+                    `你好 ${name}! 很高興認識你！ 😊`,
+                    `歡迎 ${name}！ 今天天氣真好！ ☀️`,
+                    `Hi ${name}！ 很開心看到你！ 🌟`,
+                    `${name}，你好啊！ 讓我們開始互動吧！ 🚀`
+                ];
+                const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+                result.innerHTML = `<h3>✨ 問候信息</h3><p>${randomGreeting}</p>`;
+                result.classList.add('show');
+                stats.greets++;
+            } else {
+                result.innerHTML = `<h3>⚠️ 提示</h3><p>請先輸入你的名字喔！ 😊</p>`;
+                result.classList.add('show');
+            }
+            stats.interactions++;
+            updateStats();
+        }
+
+        // 時間功能
+        function showTime() {
+            const now = new Date();
+            const result = document.getElementById('timeResult');
+            const timeString = now.toLocaleTimeString('zh-TW');
+            result.innerHTML = `<h3>🕐 當前時間</h3><p>${timeString}</p>`;
+            result.classList.add('show');
+            stats.interactions++;
+            updateStats();
+        }
+
+        function showDate() {
+            const now = new Date();
+            const result = document.getElementById('timeResult');
+            const dateString = now.toLocaleDateString('zh-TW', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            });
+            result.innerHTML = `<h3>📅 當前日期</h3><p>${dateString}</p>`;
+            result.classList.add('show');
+            stats.interactions++;
+            updateStats();
+        }
+
+        // 計算功能
+        function calculate(operation) {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const result = document.getElementById('calcResult');
+
+            if (isNaN(num1) || isNaN(num2)) {
+                result.innerHTML = `<h3>⚠️ 錯誤</h3><p>請輸入有效的數字！</p>`;
+                result.classList.add('show');
+                return;
+            }
+
+            let answer;
+            let operationName;
+
+            switch(operation) {
+                case 'add':
+                    answer = num1 + num2;
+                    operationName = '加法';
+                    break;
+                case 'subtract':
+                    answer = num1 - num2;
+                    operationName = '減法';
+                    break;
+                case 'multiply':
+                    answer = num1 * num2;
+                    operationName = '乘法';
+                    break;
+                case 'divide':
+                    if (num2 === 0) {
+                        result.innerHTML = `<h3>⚠️ 錯誤</h3><p>不能除以零！</p>`;
+                        result.classList.add('show');
+                        return;
+                    }
+                    answer = num1 / num2;
+                    operationName = '除法';
+                    break;
+            }
+
+            result.innerHTML = `<h3>🧮 ${operationName}結果</h3><p>${num1} ${getOperationSymbol(operation)} ${num2} = <strong>${answer.toFixed(2)}</strong></p>`;
+            result.classList.add('show');
+            stats.calcs++;
+            stats.interactions++;
+            updateStats();
+        }
+
+        function getOperationSymbol(operation) {
+            const symbols = {
+                'add': '+',
+                'subtract': '-',
+                'multiply': '×',
+                'divide': '÷'
+            };
+            return symbols[operation];
+        }
+
+        // 顏色功能
+        let currentColor = '#667eea';
+
+        function randomColor() {
+            const colors = [
+                '#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe',
+                '#43e97b', '#fa709a', '#fee140', '#30cfd0', '#330867'
+            ];
+            currentColor = colors[Math.floor(Math.random() * colors.length)];
+            const result = document.getElementById('colorResult');
+            result.innerHTML = `
+                <h3>🎨 隨機顏色</h3>
+                <p>顏色代碼: <strong>${currentColor}</strong></p>
+                <div class="color-preview" style="background-color: ${currentColor}"></div>
+            `;
+            result.classList.add('show');
+            stats.interactions++;
+            updateStats();
+        }
+
+        function copyColor() {
+            navigator.clipboard.writeText(currentColor).then(() => {
+                alert(`已複製: ${currentColor} 📋`);
+            });
+        }
+
+        // 統計功能
+        function updateStats() {
+            document.getElementById('visitCount').textContent = stats.visits;
+            document.getElementById('interactionCount').textContent = stats.interactions;
+            document.getElementById('greetCount').textContent = stats.greets;
+            document.getElementById('calcCount').textContent = stats.calcs;
+            saveStats();
+        }
+
+        function saveStats() {
+            localStorage.setItem('webStats', JSON.stringify(stats));
+        }
+
+        function loadStats() {
+            const saved = localStorage.getItem('webStats');
+            if (saved) {
+                stats = JSON.parse(saved);
+            }
+        }
+
+        function resetStats() {
+            if (confirm('確定要重置所有統計數據嗎？')) {
+                stats = {
+                    visits: 1,
+                    interactions: 0,
+                    greets: 0,
+                    calcs: 0
+                };
+                updateStats();
+                alert('統計已重置! 🔄');
+            }
+        }
+    </script>
+</body>
+</html>
