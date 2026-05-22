@@ -103,7 +103,7 @@
             background: linear-gradient(135deg, #ffe0f0 0%, #fff0f8 100%);
             border: 5px dashed #ffb3d9;
             border-radius: 30px;
-            padding: 40px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -125,7 +125,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
             z-index: 1;
         }
 
@@ -143,19 +143,21 @@
         .capybara-image {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
         }
 
         /* ========== 配飾容器 ========== */
         .accessories-container {
             position: absolute;
-            width: 280px;
-            height: 360px;
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 3;
+            top: 0;
+            left: 0;
         }
 
         .accessory {
@@ -163,56 +165,56 @@
             font-size: 70px;
             transition: all 0.3s;
             cursor: pointer;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
         }
 
         .accessory.hat {
-            top: 10px;
+            top: 30px;
             animation: float 2s ease-in-out infinite;
         }
 
         .accessory.glasses {
-            top: 80px;
+            top: 130px;
             animation: bounce 1.5s ease-in-out infinite;
         }
 
         .accessory.flower-crown {
-            top: -10px;
+            top: 20px;
             animation: rotate 3s linear infinite;
         }
 
         .accessory.sunglasses {
-            top: 85px;
+            top: 135px;
             animation: tilt 2s ease-in-out infinite;
         }
 
         .accessory.bowtie {
-            top: 180px;
+            top: 250px;
             animation: pulse 1.5s ease-in-out infinite;
         }
 
         .accessory.crown {
-            top: 0px;
+            top: 10px;
             animation: glow 2s ease-in-out infinite;
         }
 
         .accessory.scarf {
-            top: 150px;
+            top: 210px;
             animation: sway 2.5s ease-in-out infinite;
         }
 
         .accessory.pearl-necklace {
-            top: 170px;
+            top: 230px;
             animation: swing 2s ease-in-out infinite;
         }
 
         .accessory.beret {
-            top: 30px;
+            top: 60px;
             animation: wiggle 1s ease-in-out infinite;
         }
 
         .accessory.flower {
-            top: 50px;
+            top: 80px;
             animation: bloom 2s ease-in-out infinite;
         }
 
@@ -502,7 +504,7 @@
             <div class="capybara-container" id="capybaraContainer">
                 <div class="capybara-bg-overlay"></div>
                 <div class="capybara-canvas">
-                    <img class="capybara-image" src="data:image/svg+xml,%3Csvg viewBox='0 0 400 500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='500' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-size='20' text-anchor='middle' dominant-baseline='middle' fill='%23999'%3E載入中...%3C/text%3E%3C/svg%3E" alt="Capybara" id="capybaraImage">
+                    <img class="capybara-image" id="capybaraImage" src="" alt="Capybara">
                     <!-- 配飾容器 -->
                     <div class="accessories-container" id="accessoriesContainer"></div>
                 </div>
@@ -579,7 +581,7 @@
         ];
 
         let currentAccessories = {};
-        const capybaraImageUrl = 'https://images.unsplash.com/photo-1583511655857-d19db992cb74?w=500&h=600&fit=crop';
+        const capybaraImageUrl = 'https://images.unsplash.com/photo-1583511655857-d19db992cb74?w=600&h=700&fit=crop';
 
         // 初始化
         function init() {
@@ -593,10 +595,11 @@
             const img = document.getElementById('capybaraImage');
             img.src = capybaraImageUrl;
             img.onload = function() {
-                console.log('Capybara 圖片已載入');
+                console.log('✅ Capybara 圖片已載入');
             };
             img.onerror = function() {
-                console.error('無法載入圖片，使用備用方案');
+                console.error('❌ 無法載入圖片');
+                img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22500%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%23999%22%3E載入中...%3C/text%3E%3C/svg%3E';
             };
         }
 
