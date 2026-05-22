@@ -125,51 +125,33 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
             z-index: 1;
         }
 
         .capybara-canvas {
             position: relative;
             z-index: 2;
-            width: 300px;
-            height: 400px;
-        }
-
-        /* ========== Capybara SVG ========== */
-        .capybara {
             width: 100%;
             height: 100%;
-            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .capybara-body {
-            fill: #d4a574;
-            transition: all 0.3s;
-        }
-
-        .capybara-ear {
-            fill: #b8956a;
-            transition: all 0.3s;
-        }
-
-        .capybara-nose {
-            fill: #8b7355;
-        }
-
-        .capybara-eye {
-            fill: #2c2c2c;
-        }
-
-        .capybara-eye-shine {
-            fill: #ffffff;
+        /* ========== Capybara 圖片 ========== */
+        .capybara-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
         }
 
         /* ========== 配飾容器 ========== */
         .accessories-container {
             position: absolute;
             width: 280px;
-            height: 380px;
+            height: 360px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -178,59 +160,59 @@
 
         .accessory {
             position: absolute;
-            font-size: 80px;
+            font-size: 70px;
             transition: all 0.3s;
             cursor: pointer;
             filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
         }
 
         .accessory.hat {
-            top: -20px;
+            top: 10px;
             animation: float 2s ease-in-out infinite;
         }
 
         .accessory.glasses {
-            top: 50px;
+            top: 80px;
             animation: bounce 1.5s ease-in-out infinite;
         }
 
         .accessory.flower-crown {
-            top: -30px;
+            top: -10px;
             animation: rotate 3s linear infinite;
         }
 
         .accessory.sunglasses {
-            top: 55px;
+            top: 85px;
             animation: tilt 2s ease-in-out infinite;
         }
 
         .accessory.bowtie {
-            top: 150px;
+            top: 180px;
             animation: pulse 1.5s ease-in-out infinite;
         }
 
         .accessory.crown {
-            top: -40px;
+            top: 0px;
             animation: glow 2s ease-in-out infinite;
         }
 
         .accessory.scarf {
-            top: 120px;
+            top: 150px;
             animation: sway 2.5s ease-in-out infinite;
         }
 
         .accessory.pearl-necklace {
-            top: 140px;
+            top: 170px;
             animation: swing 2s ease-in-out infinite;
         }
 
         .accessory.beret {
-            top: 10px;
+            top: 30px;
             animation: wiggle 1s ease-in-out infinite;
         }
 
         .accessory.flower {
-            top: 30px;
+            top: 50px;
             animation: bloom 2s ease-in-out infinite;
         }
 
@@ -492,6 +474,11 @@
             .panel h2 {
                 font-size: 1.4em;
             }
+
+            .capybara-container {
+                width: 100%;
+                height: 400px;
+            }
         }
     </style>
 </head>
@@ -515,42 +502,7 @@
             <div class="capybara-container" id="capybaraContainer">
                 <div class="capybara-bg-overlay"></div>
                 <div class="capybara-canvas">
-                    <!-- Capybara SVG -->
-                    <svg class="capybara" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-                        <!-- 身體 -->
-                        <ellipse class="capybara-body" cx="150" cy="250" rx="100" ry="90"/>
-                        
-                        <!-- 頭 -->
-                        <ellipse class="capybara-body" cx="150" cy="120" rx="80" ry="85"/>
-                        
-                        <!-- 耳朵 -->
-                        <circle class="capybara-ear" cx="110" cy="50" r="20"/>
-                        <circle class="capybara-ear" cx="190" cy="50" r="20"/>
-                        
-                        <!-- 鼻子 -->
-                        <ellipse class="capybara-nose" cx="150" cy="140" rx="15" ry="12"/>
-                        
-                        <!-- 眼睛 -->
-                        <circle class="capybara-eye" cx="130" cy="100" r="12"/>
-                        <circle class="capybara-eye" cx="170" cy="100" r="12"/>
-                        
-                        <!-- 眼睛高光 -->
-                        <circle class="capybara-eye-shine" cx="133" cy="97" r="4"/>
-                        <circle class="capybara-eye-shine" cx="173" cy="97" r="4"/>
-                        
-                        <!-- 嘴巴 -->
-                        <path d="M 150 145 Q 140 155 135 150" stroke="#8b7355" stroke-width="2" fill="none"/>
-                        <path d="M 150 145 Q 160 155 165 150" stroke="#8b7355" stroke-width="2" fill="none"/>
-                        
-                        <!-- 前腿 -->
-                        <rect x="110" y="320" width="20" height="60" fill="#d4a574" rx="10"/>
-                        <rect x="170" y="320" width="20" height="60" fill="#d4a574" rx="10"/>
-                        
-                        <!-- 後腿 -->
-                        <rect x="80" y="310" width="20" height="70" fill="#d4a574" rx="10"/>
-                        <rect x="200" y="310" width="20" height="70" fill="#d4a574" rx="10"/>
-                    </svg>
-                    
+                    <img class="capybara-image" src="data:image/svg+xml,%3Csvg viewBox='0 0 400 500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='500' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' font-size='20' text-anchor='middle' dominant-baseline='middle' fill='%23999'%3E載入中...%3C/text%3E%3C/svg%3E" alt="Capybara" id="capybaraImage">
                     <!-- 配飾容器 -->
                     <div class="accessories-container" id="accessoriesContainer"></div>
                 </div>
@@ -627,11 +579,25 @@
         ];
 
         let currentAccessories = {};
+        const capybaraImageUrl = 'https://images.unsplash.com/photo-1583511655857-d19db992cb74?w=500&h=600&fit=crop';
 
         // 初始化
         function init() {
             renderAccessoriesGrid();
             setupUploadListener();
+            loadCapybaraImage();
+        }
+
+        // 載入 Capybara 圖片
+        function loadCapybaraImage() {
+            const img = document.getElementById('capybaraImage');
+            img.src = capybaraImageUrl;
+            img.onload = function() {
+                console.log('Capybara 圖片已載入');
+            };
+            img.onerror = function() {
+                console.error('無法載入圖片，使用備用方案');
+            };
         }
 
         // 渲染配飾按鈕
@@ -703,12 +669,16 @@
             html2canvas(element, {
                 backgroundColor: null,
                 scale: 2,
-                useCORS: true
+                useCORS: true,
+                allowTaint: true
             }).then(canvas => {
                 const link = document.createElement('a');
                 link.download = 'aesthetic-capybara.png';
                 link.href = canvas.toDataURL();
                 link.click();
+            }).catch(err => {
+                alert('下載失敗，請重試');
+                console.error(err);
             });
         }
 
